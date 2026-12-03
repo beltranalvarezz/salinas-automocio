@@ -262,9 +262,22 @@ img.missing{opacity:0}
 .resto__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .resto.has-video .resto__video{display:block}
 .resto.has-video .resto__canvas{display:none}
-.resto__inside{position:absolute;right:var(--pad);bottom:12vh;z-index:3;max-width:520px;text-align:right;opacity:0;pointer-events:none}
-.resto__inside .eyebrow{justify-content:flex-end}
-.resto__inside .lead{margin-left:auto}
-.resto.has-video .resto__pin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,11,36,.55),transparent 35%,transparent 65%,rgba(2,11,36,.55));pointer-events:none;z-index:1}
 .resto__head,.resto__state,.resto__list,.resto__hint{transition:opacity .5s}
-.resto.is-inside .resto__head,.resto.is-inside .resto__state,.resto.is-inside .resto__list,.resto.is-inside .resto__hint{opacity:0}
+/* pum! — flash + shake when a part slams on */
+.resto__pin::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(60% 50% at 50% 55%,rgba(255,255,255,.55),rgba(223,150,0,.18) 45%,transparent 75%);opacity:0}
+.resto__pin.pum::before{animation:pumFlash .45s ease-out}
+.resto__pin.pum .resto__video,.resto__pin.pum .resto__canvas{animation:pumShake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pumFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes pumShake{0%{translate:0 0;scale:1.03}15%{translate:-10px 5px;scale:1.025}30%{translate:8px -6px;scale:1.02}45%{translate:-6px 3px;scale:1.012}60%{translate:4px -2px;scale:1.006}80%{translate:-2px 1px;scale:1}100%{translate:0 0;scale:1}}
+.resto__list li.pop{animation:pumPop .5s cubic-bezier(.2,1.6,.4,1)}
+.resto__list li.pop i{box-shadow:0 0 0 0 rgba(223,150,0,.7);animation:pumRing .6s ease-out}
+@keyframes pumPop{0%{transform:translateX(-14px) scale(1.25)}100%{transform:none}}
+@keyframes pumRing{0%{box-shadow:0 0 0 0 rgba(223,150,0,.8)}100%{box-shadow:0 0 0 14px rgba(223,150,0,0)}}
+/* diagnosi: scan line before the first part arrives */
+.resto__scan{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+.resto__scan::before{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--amber),transparent);box-shadow:0 0 24px 4px rgba(223,150,0,.5);animation:scanY 1.6s linear infinite}
+.resto__scan span{position:absolute;left:50%;top:30vh;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--amber)}
+.resto.is-scanning .resto__scan{opacity:1}
+@keyframes scanY{0%{top:18%}100%{top:86%}}
+@media (max-aspect-ratio:16/10){.resto__video{inset:auto;left:50%;top:44%;width:100%;height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent)}}
+@media (max-aspect-ratio:16/10) and (min-width:861px){.resto__list{top:auto;bottom:8vh;transform:none}}

@@ -1,5 +1,5 @@
-/* Restauració 360° — un SEAT 124 (el clàssic del taller) gira amb el scroll
-   i es va arreglant: diagnosi → xapa → rodes → para-xocs → pintura → llums/vidres → retolació SLN */
+/* Restauració — el SEAT 1430 SLN del taller, càmera fixa: amb el scroll
+   cada peça arriba volant i s'enganxa (pum!): diagnosi → xapa → rodes → para-xocs → pintura → llums/vidres → retolació SLN */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -252,42 +252,49 @@ function progress() {
   return clamp(-r.top / (r.height - innerHeight));
 }
 /* ---------- realistic mode: Higgsfield video scrubbed by scroll ----------
-   If assets/car/recorregut.mp4 + .json exist (generar_coche_higgsfield.sh),
-   the first part of the scroll plays the 360° restoration and the last part
-   opens the door and goes inside. Otherwise the 3D car above is used. */
+   Fixed camera. assets/car/recorregut.json gives, for each checklist item, the
+   second of the video where its part slams onto the car ("hits"). When the
+   scroll crosses a hit the item ticks and the frame does a "pum" (flash + shake).
+   Without the video the 3D car above is used. */
 const video = document.querySelector('.resto__video');
-const inside = document.querySelector('.resto__inside');
-let vid = null, seeking = false;
+const pin = document.querySelector('.resto__pin');
+let vid = null, seeking = false, doneCount = 0, fxCount = 0;
 (async () => {
   try {
     const meta = await fetch('assets/car/recorregut.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null));
-    if (!meta) return;
+    if (!meta || !meta.hits) return;
     const blob = await fetch('assets/car/recorregut.mp4').then(r => (r.ok ? r.blob() : null));
     if (!blob) return;
     video.src = URL.createObjectURL(blob);          // blob = always seekable
     video.poster = 'assets/car/poster.jpg';
     await new Promise(res => video.addEventListener('loadedmetadata', res, { once: true }));
-    const total = meta.restore + meta.interior;
-    vid = { split: meta.restore / total, dur: video.duration };
+    vid = { dur: video.duration, hits: meta.hits, fx: meta.fx || [] };
     video.addEventListener('seeked', () => (seeking = false));
     section.classList.add('has-video');
-    section.style.height = '700vh';                  // more room for the interior leg
+    section.style.height = Math.round(meta.hits.length * 85 + 120) + 'vh';
     window.ScrollTrigger?.refresh();
   } catch (e) { /* keep 3D fallback */ }
 })();
+
+function pum(li) {
+  pin.classList.remove('pum'); void pin.offsetWidth; pin.classList.add('pum');
+  if (li) { li.classList.remove('pop'); void li.offsetWidth; li.classList.add('pop'); }
+}
 
 function applyVideo(p) {
   const t = clamp(p) * (vid.dur - 0.05);
   const now = performance.now();
   if (seeking && now - seeking > 250) seeking = false;          // seeked event lost → unlock
   if (!seeking && Math.abs(video.currentTime - t) > 0.01) { seeking = now; video.currentTime = t; }
-  const pr = clamp(p / vid.split);                     // restoration progress 0..1
-  pctEl.textContent = Math.round(pr * 100);
-  steps.forEach(li => li.classList.toggle('done', pr >= +li.dataset.at));
-  const ins = seg(p, vid.split + 0.02, vid.split + 0.12);
-  section.classList.toggle('is-inside', ins > 0.5);
-  inside.style.opacity = ins;
-  inside.style.transform = `translateY(${(1 - ins) * 30}px)`;
+  const n = vid.hits.filter(h => t >= h).length;
+  pctEl.textContent = Math.round((n / steps.length) * 100);
+  steps.forEach((li, i) => li.classList.toggle('done', i < n));
+  if (n > doneCount && !reduce) pum(steps[n - 1]);
+  doneCount = n;
+  const f = vid.fx.filter(h => t >= h).length;                  // extra impacts (SLN letters)
+  if (f > fxCount && !reduce) pum(null);
+  fxCount = f;
+  section.classList.toggle('is-scanning', t < vid.hits[0] && p > 0.002);
 }
 
 function frame() {
