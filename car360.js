@@ -251,11 +251,49 @@ function progress() {
   const r = section.getBoundingClientRect();
   return clamp(-r.top / (r.height - innerHeight));
 }
+/* ---------- realistic mode: Higgsfield video scrubbed by scroll ----------
+   If assets/car/recorregut.mp4 + .json exist (generar_coche_higgsfield.sh),
+   the first part of the scroll plays the 360° restoration and the last part
+   opens the door and goes inside. Otherwise the 3D car above is used. */
+const video = document.querySelector('.resto__video');
+const inside = document.querySelector('.resto__inside');
+let vid = null, seeking = false;
+(async () => {
+  try {
+    const meta = await fetch('assets/car/recorregut.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null));
+    if (!meta) return;
+    const blob = await fetch('assets/car/recorregut.mp4').then(r => (r.ok ? r.blob() : null));
+    if (!blob) return;
+    video.src = URL.createObjectURL(blob);          // blob = always seekable
+    video.poster = 'assets/car/poster.jpg';
+    await new Promise(res => video.addEventListener('loadedmetadata', res, { once: true }));
+    const total = meta.restore + meta.interior;
+    vid = { split: meta.restore / total, dur: video.duration };
+    video.addEventListener('seeked', () => (seeking = false));
+    section.classList.add('has-video');
+    section.style.height = '700vh';                  // more room for the interior leg
+    window.ScrollTrigger?.refresh();
+  } catch (e) { /* keep 3D fallback */ }
+})();
+
+function applyVideo(p) {
+  const t = clamp(p) * (vid.dur - 0.05);
+  if (!seeking && Math.abs(video.currentTime - t) > 0.01) { seeking = true; video.currentTime = t; }
+  const pr = clamp(p / vid.split);                     // restoration progress 0..1
+  pctEl.textContent = Math.round(pr * 100);
+  steps.forEach(li => li.classList.toggle('done', pr >= +li.dataset.at));
+  const ins = seg(p, vid.split + 0.02, vid.split + 0.12);
+  section.classList.toggle('is-inside', ins > 0.5);
+  inside.style.opacity = ins;
+  inside.style.transform = `translateY(${(1 - ins) * 30}px)`;
+}
+
 function frame() {
   requestAnimationFrame(frame);
   if (!visible) return;
   const p = reduce ? 1 : progress();
   cur += (p - cur) * 0.12;
+  if (vid) { applyVideo(cur); return; }
   apply(cur);
   renderer.render(scene, camera);
 }
