@@ -278,7 +278,9 @@ let vid = null, seeking = false;
 
 function applyVideo(p) {
   const t = clamp(p) * (vid.dur - 0.05);
-  if (!seeking && Math.abs(video.currentTime - t) > 0.01) { seeking = true; video.currentTime = t; }
+  const now = performance.now();
+  if (seeking && now - seeking > 250) seeking = false;          // seeked event lost → unlock
+  if (!seeking && Math.abs(video.currentTime - t) > 0.01) { seeking = now; video.currentTime = t; }
   const pr = clamp(p / vid.split);                     // restoration progress 0..1
   pctEl.textContent = Math.round(pr * 100);
   steps.forEach(li => li.classList.toggle('done', pr >= +li.dataset.at));
