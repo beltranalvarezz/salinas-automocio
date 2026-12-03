@@ -167,3 +167,40 @@
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
+/* ---------- Gallery lightbox + contact form ---------- */
+(() => {
+  const lb = document.querySelector('.lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+    lbImg.src = t.dataset.full; lbImg.alt = t.querySelector('img').alt;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  }));
+  const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); };
+  lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('.tile', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06,
+      scrollTrigger: { trigger: '.gallery__grid', start: 'top 80%' } });
+    gsap.from('.member', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1,
+      scrollTrigger: { trigger: '.team__grid', start: 'top 85%' } });
+  }
+
+  // El formulari obre el correu del visitant amb el missatge preparat.
+  // Cal posar l'adreça del taller a data-to del <form> (index.html).
+  const form = document.querySelector('.form');
+  const msg = form.querySelector('.form__msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const to = form.dataset.to.trim();
+    const d = new FormData(form);
+    if (!to) {
+      msg.textContent = 'El formulari encara no està actiu. Truca\'ns al 93 803 91 77 i t\'atendrem de seguida.';
+      return;
+    }
+    const body = `${d.get('comment')}\n\n— ${d.get('name')} (${d.get('email')})`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent('Petició web — ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+    msg.textContent = 'Obrint el teu correu…';
+  });
+})();
