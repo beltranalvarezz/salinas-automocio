@@ -83,7 +83,7 @@ p{margin:0}
 .menu[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* ---------- 1 · escena: la càmera recorre el cotxe ---------- */
-.scene{position:relative;height:880vh;background:#020a2c}
+.scene{position:relative;height:1000vh;background:#020a2c}
 .scene__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#0a2a86 0%,#041654 45%,#020a2c 100%)}
 .scene__stage{position:absolute;inset:0}
 .scene__car{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;user-select:none;-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 80%,transparent 100%)}
@@ -101,8 +101,8 @@ p{margin:0}
 .gcard b{font:800 44px/1 var(--d)}
 .gcard small{display:block;margin-top:4px;font:500 13px/1.2 var(--t);color:var(--grey)}
 .svcs{position:absolute;inset:0;pointer-events:none;z-index:3}
-.svc{position:absolute;left:var(--pad);top:50%;width:min(390px,38vw);padding:30px 30px 26px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);opacity:0;transform:translate(-24px,-40%);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.svc.is-on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.svc{position:absolute;left:var(--pad);top:50%;width:min(390px,38vw);padding:30px 30px 26px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);opacity:0;transform:translate(-24px,-40%);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.svc.is-on{opacity:1;transform:translate(0,-50%);pointer-events:auto;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .svc__n{font:800 15px/1 var(--d);letter-spacing:.08em;color:var(--navy)}
 .svc__n i{font-style:normal;color:#9aa0ab}
 .svc h3{font-size:clamp(38px,3.6vw,54px);margin:14px 0 14px}
@@ -364,7 +364,7 @@ p{margin:0}
   .nav{position:fixed;inset:var(--hdr) 0 auto;flex-direction:column;gap:0;padding:10px var(--pad) 24px;background:#fff;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:-1}
   .nav.is-open{transform:none}
   .nav a{padding:16px 0;font-size:15px;border-bottom:1px solid var(--line)}
-  .scene{height:900vh}
+  .scene{height:1000vh}
   .hero{top:calc(var(--hdr) + 3vh);right:var(--pad)}
   .hero__t{font-size:clamp(50px,14vw,90px);margin:16px 0 14px}
   .hero__lead{font-size:16px}

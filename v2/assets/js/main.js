@@ -58,11 +58,11 @@ const CONFIG = Object.assign({
     const videoStops = () => fotoStops().map(st => st.hero ? st : { fx: 50, fy: 50, z: isPortrait() ? 1.6 : 1.12, el: st.el });
     let stops = fotoStops();
     const N = stops.length - 1;
-    const HOLD = 0.5;                           // part de cada tram en què la càmera es queda quieta
+    const HOLD = 0.32;                          // part de cada tram en què la càmera es queda quieta
     const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const easeV = t => t * t * (3 - 2 * t);     // el vídeo ja porta el seu moviment: corba suau
     let IW = 2688, IH = 1520, media = car, useVid = false, times = [];
-    let vw = 0, vh = 0, portrait = false, s0 = 1, cur = 0, target = 0, running = false, visible = true, lastActive = -1;
+    let vw = 0, vh = 0, portrait = false, s0 = 1, cur = 0, target = 0, running = false, visible = true, lastActive = -1, lastCard = -2;
 
     const measure = () => {
       vw = innerWidth; vh = scene.querySelector('.scene__pin').clientHeight;
@@ -108,11 +108,13 @@ const CONFIG = Object.assign({
       if (useVid) seekTo(times[k] + (times[Math.min(N, k + 1)] - times[k]) * easeV(m));
 
       const active = clamp(Math.floor(P + (1 - HOLD) / 2), 0, N);
-      if (active !== lastActive) {
-        stops.forEach((st, i) => st.el && st.el.classList.toggle('is-on', i === active));
+      // la fitxa marxa quan la càmera arrenca i surt la nova quan arriba (mai dues fitxes alhora)
+      const card = !moving || m < .1 ? k : m > .9 ? k + 1 : -1;
+      if (active !== lastActive || card !== lastCard) {
+        stops.forEach((st, i) => st.el && st.el.classList.toggle('is-on', i === card));
         railBtns.forEach((b, i) => { const on = i + 1 === active; b.classList.toggle('is-on', on); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
         rail.classList.toggle('is-on', active >= 1 && active <= N - 1);
-        lastActive = active;
+        lastActive = active; lastCard = card;
       }
       const settled = !useVid && !moving && !stops[k].hero;
       hot.classList.toggle('is-on', settled);
@@ -148,8 +150,13 @@ const CONFIG = Object.assign({
     if (vid && vid.dataset.src) {
       times = vid.dataset.times.split(',').map(Number);
       const go = () => {
+        if (navigator.connection && navigator.connection.saveData) return;   // estalvi de dades: es queda la foto
         const mobil = vid.dataset.srcMobil && matchMedia('(max-width: 700px)').matches;
-        vid.src = mobil ? vid.dataset.srcMobil : vid.dataset.src;
+        const src = mobil ? vid.dataset.srcMobil : vid.dataset.src;
+        // es baixa sencer abans de fer-lo servir: així cada salt del scroll és immediat (no espera la xarxa)
+        fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); })
+          .then(b => { vid.src = URL.createObjectURL(b); vid.load(); })
+          .catch(() => { vid.src = src; vid.load(); });
         vid.addEventListener('seeked', () => { seeking = false; if (pendingT !== null) { const t = pendingT; pendingT = null; seekTo(t); } });
         vid.addEventListener('loadeddata', () => {
           if (times.length !== N + 1) return;            // si no quadra amb els serveis, es queda la foto
