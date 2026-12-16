@@ -1,2 +1,4 @@
 tmp_gen/
 assets/car/gen/
+assets/car/serveis/*
+!assets/car/serveis/build.py

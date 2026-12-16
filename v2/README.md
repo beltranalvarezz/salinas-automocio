@@ -14,7 +14,9 @@ matrícula i formulari per passos. En català, sense dependències (HTML + CSS +
 |---|---|
 | WhatsApp, correu, Google Analytics, horari, demo de matrícula | `assets/js/main.js`, objecte `CONFIG` a dalt de tot |
 | Textos, serveis, preguntes freqüents, opinions | `index.html` (cada secció té un comentari en majúscules) |
-| On mira la càmera a cada servei | `index.html`, atributs `data-fx` / `data-fy` (punt de la foto en %) i `data-z` (zoom) de cada `article.svc` |
+| Vídeo del recorregut pels serveis | `assets/video/recorregut.mp4` (ordinador) i `recorregut-mobil.mp4`. A `index.html`, el `<video class="scene__vid">` porta `data-times`: el segon on para la càmera a la portada, a cada servei i al final |
+| Refer el vídeo | Clips a `Web/assets/car/serveis/c1..c9.mp4` (no van a git) i `python build.py` a la mateixa carpeta: torna a fer els dos vídeos i escriu els `data-times` nous |
+| Si el vídeo no carrega | Es queda la foto amb zoom: `data-fx` / `data-fy` (punt de la foto en %) i `data-z` de cada `article.svc` |
 | Colors i tipografia | `assets/css/web.css`, variables de `:root` |
 | Fotos del taller | `assets/img/taller/foto-01..12.webp` |
 | Fotos de la demo de seguiment | `assets/img/demo/etapa-0..7.webp` |
@@ -30,7 +32,7 @@ matrícula i formulari per passos. En català, sense dependències (HTML + CSS +
 | Les 3 opinions (Adrian Pérez, A MR, Fernando Cano) | Ressenyes públiques de Google, literals |
 | Des de 1998, serveis, ITV amb hores reservades, recanvis amb garantia, Jeep/Chrysler/Dodge, clàssics | Web antiga salinasautomocio.com |
 | Fotos 01–12 de «Treballs reals» | Web antiga (són petites, 600×401) |
-| SEAT 1430 SLN i vídeo de restauració | Recreacions amb IA (Higgsfield) del cotxe del taller. A la web hi diu |
+| SEAT 1430 SLN, vídeo de restauració i recorregut pels serveis | Recreacions amb IA (Higgsfield: Nano Banana 3 per a les 8 fotos de cada servei i Seedance 2.5 per als 9 clips) a partir del cotxe del taller. A la web hi diu |
 | Seguiment per matrícula | DEMO amb dades inventades. A la web hi diu |
 
 ## Pendent
