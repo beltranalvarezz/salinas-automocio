@@ -15,7 +15,7 @@ matrícula i formulari per passos. En català, sense dependències (HTML + CSS +
 | WhatsApp, correu, Google Analytics, horari, demo de matrícula | `assets/js/main.js`, objecte `CONFIG` a dalt de tot |
 | Textos, serveis, preguntes freqüents, opinions | `index.html` (cada secció té un comentari en majúscules) |
 | Vídeo del recorregut pels serveis | `assets/video/recorregut.mp4` (ordinador) i `recorregut-mobil.mp4`. A `index.html`, el `<video class="scene__vid">` porta `data-times`: el segon on para la càmera a la portada, a cada servei i al final |
-| Refer el vídeo | Clips a `Web/assets/car/serveis/c1..c9.mp4` (no van a git) i `python build.py` a la mateixa carpeta: arregla les unions entre clips, interpola a 48 fps, torna a fer els dos vídeos (un fotograma clau cada 3, perquè el scroll salti ràpid) i escriu els `data-times` nous |
+| Refer el vídeo | Clips a `Web/assets/car/serveis/c1..c9.mp4` (no van a git) i `python build.py` a la mateixa carpeta: arregla les unions entre clips, fa servir el màster escalat a 2K amb Higgsfield (`master24_2k.mp4`, si hi és), acaba el recorregut en la vista lateral (més endavant la IA escriu malament «salinas»), interpola a 48 fps, torna a fer els dos vídeos (ordinador 1600x900, mòbil 960x540, un fotograma clau cada 3 perquè el scroll salti ràpid) i escriu els `data-times` nous |
 | Si el vídeo no carrega | Es queda la foto amb zoom: `data-fx` / `data-fy` (punt de la foto en %) i `data-z` de cada `article.svc` |
 | Colors i tipografia | `assets/css/web.css`, variables de `:root` |
 | Fotos del taller | `assets/img/taller/foto-01..12.webp` |

@@ -55,7 +55,9 @@ const CONFIG = Object.assign({
       .concat(cards.map(el => ({ fx: +el.dataset.fx, fy: +el.dataset.fy, z: +el.dataset.z, el })))
       .concat([{ fx: +end.dataset.fx, fy: +end.dataset.fy, z: +end.dataset.z, el: end, hero: true }]);
     // amb vídeo cada parada ja és un pla fet: només cal centrar-lo (una mica a la dreta perquè no el tapi la fitxa)
-    const videoStops = () => fotoStops().map(st => st.hero ? st : { fx: 50, fy: 50, z: isPortrait() ? 1.6 : 1.12, el: st.el });
+    const videoStops = () => fotoStops().map(st =>
+      st.el === end ? { fx: isPortrait() ? 50 : 47, fy: 52, z: isPortrait() ? 1 : .85, el: end, hero: true, fi: true } // final: cotxe de perfil, el nom a la dreta de la fitxa
+      : st.hero ? st : { fx: 50, fy: 50, z: isPortrait() ? 1.6 : 1.12, el: st.el });
     let stops = fotoStops();
     const N = stops.length - 1;
     const HOLD = 0.32;                          // part de cada tram en què la càmera es queda quieta
@@ -72,6 +74,7 @@ const CONFIG = Object.assign({
     };
     // on ha de quedar el punt enfocat a la pantalla
     const screenPoint = st => {
+      if (st.fi) return portrait ? [vw * .5, vh * .32] : [vw * .62, vh * .5];
       if (st.hero) return portrait ? [vw * .5, vh * .6] : [vw * .6, vh * .56];
       if (useVid) return portrait ? [vw * .5, vh * .38] : [vw * .58, vh * .5];
       return portrait ? [vw * .5, vh * .34] : [vw * .64, vh * .52];

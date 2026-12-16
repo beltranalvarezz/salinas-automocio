@@ -4,8 +4,11 @@ Uneix c1.mp4 ... c9.mp4 (clips Seedance entre fotos clau) en un sol vídeo sense
 1. normalitza cada clip a 1280x720 i 24 fps;
 2. arregla les unions on el clip no acaba on comença el següent
    (retalla el clip si més endavant ja passa pel pla bo; si no, hi afegeix un apropament amb fosa);
-3. dobla els fotogrames (48 fps) amb interpolació de moviment;
-4. codifica amb un fotograma clau cada 3 perquè el navegador salti ràpid amb el scroll.
+3. escriu tmp_build/master24.mp4; si al costat hi ha master24_2k.mp4 (aquest màster escalat a 2K amb
+   Higgsfield, bytedance_video_upscale 2k aigc standard, ~17 crèdits), fa servir aquest, més nítid;
+4. dobla els fotogrames (48 fps) amb interpolació de moviment;
+5. codifica amb un fotograma clau cada 3 perquè el navegador salti ràpid amb el scroll
+   (ordinador 1600x900 si hi ha màster escalat, si no 1280x720; mòbil 960x540).
 Escriu els vídeos a v2/assets/video/ i imprimeix els data-times per posar al <video>.
 
 Ús: python build.py
@@ -21,6 +24,12 @@ WEB = AQUI.parents[2] / 'v2' / 'assets' / 'video'
 TMP = AQUI / 'tmp_build'
 CLIPS = [AQUI / f'c{i}.mp4' for i in range(1, 10)]
 W, H, FPS, FPS_OUT = 1280, 720, 24, 48
+ESCALAT = AQUI / 'master24_2k.mp4'          # màster escalat a 2K amb Higgsfield (opcional)
+WD, HD = 1600, 900                          # mida del vídeo d'ordinador quan hi ha màster escalat
+CRF_ORD, CRF_MOB = '32', '32'
+# fotogrames que es fan servir de cada clip (si no hi és, tots). c9: a partir del fotograma ~65 la IA
+# escriu "salinesautomoció" al parabrisa i al capó, així que el recorregut acaba abans, en la vista lateral.
+TALLS = {9: 59}
 
 
 def ff(*args, **kw):
@@ -135,14 +144,35 @@ def main():
         fix = TMP / f'n{i + 1}_fix.mp4'
         desa(frames, fix)
         norm[i] = fix
-    # 3) 48 fps amb interpolació de moviment
+    # 3) màster a 24 fps (és el que es puja a l'escalador de Higgsfield: bytedance_video_upscale, 2k, aigc, standard)
+    master = TMP / 'master24.mp4'
+    (TMP / 'master_list.txt').write_text(''.join(f"file '{n.name}'\n" for n in norm), encoding='utf-8')
+    ff('-f', 'concat', '-safe', '0', '-i', TMP / 'master_list.txt', '-an', '-c:v', 'libx264', '-crf', '10',
+       '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', FPS, master, cwd=TMP)
+    quants = [len(fotogrames(n, 16, 9, True)) for n in norm]
+    # si hi ha el màster escalat (mateixos fotogrames), es fa servir aquest, tallat en els mateixos trams
+    if ESCALAT.exists() and len(fotogrames(ESCALAT, 16, 9, True)) == sum(quants):
+        print('faig servir el màster escalat', ESCALAT.name)
+        origen, mida, w0, h0 = ESCALAT, f'scale={WD}:{HD}:flags=lanczos,', WD, HD
+    else:
+        print('sense màster escalat: faig servir els clips a 720p')
+        origen, mida, w0, h0 = master, '', W, H
+    font, ini = [], 0
+    for i, q in enumerate(quants, 1):
+        o = TMP / f'e{i}.mp4'
+        fi = ini + min(q, TALLS.get(i, q))
+        ff('-i', origen, '-an', '-vf', f'trim=start_frame={ini}:end_frame={fi},setpts=PTS-STARTPTS,{mida}null',
+           '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', FPS, o)
+        font.append(o)
+        ini += q
+    # 4) 48 fps amb interpolació de moviment
     interp = [TMP / f'i{i}.mp4' for i in range(1, 10)]
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda ni: ff('-i', ni[0], '-vf',
                                   f'minterpolate=fps={FPS_OUT}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1',
-                                  '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', ni[1]),
-                    zip(norm, interp)))
-    # 4) temps de cada parada (portada, 8 serveis, final)
+                                  '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-pix_fmt', 'yuv420p', ni[1]),
+                    zip(font, interp)))
+    # 5) temps de cada parada (portada, 8 serveis, final)
     temps, t = [0.0], 0.0
     for n in interp:
         t += durada(n)
@@ -153,10 +183,13 @@ def main():
     WEB.mkdir(parents=True, exist_ok=True)
     comuns = ['-an', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-pix_fmt', 'yuv420p',
               '-g', '3', '-keyint_min', '3', '-bf', '0', '-sc_threshold', '0', '-movflags', '+faststart']
-    ff('-f', 'concat', '-safe', '0', '-i', llista, '-crf', '31', *comuns, WEB / 'recorregut.mp4', cwd=TMP)
-    ff('-i', WEB / 'recorregut.mp4', '-vf', 'scale=854:480:flags=lanczos', '-crf', '31', *comuns,
-       WEB / 'recorregut-mobil.mp4')
-    ff('-i', WEB / 'recorregut.mp4', '-frames:v', '1', '-q:v', '80', WEB / 'recorregut-poster.webp')
+    tot = TMP / 'tot48.mp4'
+    ff('-f', 'concat', '-safe', '0', '-i', llista, '-c', 'copy', tot, cwd=TMP)
+    w, h = w0, h0
+    ff('-i', tot, '-vf', f'scale={w}:{h}:flags=lanczos', '-crf', CRF_ORD, *comuns, WEB / 'recorregut.mp4')
+    ff('-i', tot, '-vf', 'scale=960:540:flags=lanczos', '-crf', CRF_MOB, *comuns, WEB / 'recorregut-mobil.mp4')
+    ff('-i', tot, '-frames:v', '1', '-vf', f'scale={w}:{h}:flags=lanczos', '-q:v', '82',
+       WEB / 'recorregut-poster.webp')
     for f in ['recorregut.mp4', 'recorregut-mobil.mp4']:
         print(f, round((WEB / f).stat().st_size / 1e6, 2), 'MB')
     print('data-times="' + ','.join(f'{x:g}' for x in temps) + '"')
