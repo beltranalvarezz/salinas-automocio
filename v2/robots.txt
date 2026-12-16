@@ -1,0 +1,5 @@
+# Quan la web vagi al domini propi (p. ex. salinasautomocio.com), aquest fitxer ha d'anar a l'arrel
+# i cal canviar l'URL del sitemap pel domini nou.
+User-agent: *
+Allow: /
+Sitemap: https://beltranalvarezz.github.io/salinas-automocio/v2/sitemap.xml
