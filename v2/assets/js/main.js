@@ -38,34 +38,42 @@ const CONFIG = Object.assign({
 
   /* ==========================================================
      1 · ESCENA: la càmera recorre el cotxe servei a servei
-     Cada parada té un punt de la foto (fx, fy en %) i un zoom (z).
+     Amb vídeo (assets/video/recorregut*.mp4): cada servei és un instant del vídeo
+     (data-times del <video>) i el scroll fa avançar la càmera d'un a l'altre.
+     Sense vídeo (o mentre carrega): zoom sobre la foto, amb data-fx/fy/z de cada servei.
      ========================================================== */
   const scene = $('.scene');
   if (scene) {
-    const car = $('.scene__car', scene);
-    const IW = 2688, IH = 1520;
+    const car = $('.scene__car', scene), vid = $('.scene__vid', scene);
     const hero = $('.hero', scene), gcard = $('.gcard', scene), shade = $('.scene__shade', scene);
     const hot = $('.hot', scene), rail = $('.rail', scene), hint = $('.scene__hint', scene);
     const bar = $('.scene__bar i', scene);
     const railBtns = $$('.rail button', scene);
     const cards = $$('.svc', scene), end = $('.scene__end', scene);
-    const stops = [{ fx: 52, fy: 50, z: matchMedia('(orientation: portrait)').matches ? 1 : .86, el: null, hero: true }]
+    const isPortrait = () => innerWidth / innerHeight < 1;
+    const fotoStops = () => [{ fx: 52, fy: 50, z: isPortrait() ? 1 : .86, el: null, hero: true }]
       .concat(cards.map(el => ({ fx: +el.dataset.fx, fy: +el.dataset.fy, z: +el.dataset.z, el })))
       .concat([{ fx: +end.dataset.fx, fy: +end.dataset.fy, z: +end.dataset.z, el: end, hero: true }]);
+    // amb vídeo cada parada ja és un pla fet: només cal centrar-lo (una mica a la dreta perquè no el tapi la fitxa)
+    const videoStops = () => fotoStops().map(st => st.hero ? st : { fx: 50, fy: 50, z: isPortrait() ? 1.6 : 1.12, el: st.el });
+    let stops = fotoStops();
     const N = stops.length - 1;
-    const HOLD = 0.55;                          // part de cada tram en què la càmera es queda quieta
+    const HOLD = 0.5;                           // part de cada tram en què la càmera es queda quieta
     const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const easeV = t => t * t * (3 - 2 * t);     // el vídeo ja porta el seu moviment: corba suau
+    let IW = 2688, IH = 1520, media = car, useVid = false, times = [];
     let vw = 0, vh = 0, portrait = false, s0 = 1, cur = 0, target = 0, running = false, visible = true, lastActive = -1;
 
     const measure = () => {
       vw = innerWidth; vh = scene.querySelector('.scene__pin').clientHeight;
       portrait = vw / vh < 1;
       s0 = portrait ? (vw * 1.18) / IW : Math.max(vw / IW, vh / IH);
-      car.style.width = IW * s0 + 'px'; car.style.height = IH * s0 + 'px';
+      media.style.width = IW * s0 + 'px'; media.style.height = IH * s0 + 'px';
     };
     // on ha de quedar el punt enfocat a la pantalla
     const screenPoint = st => {
       if (st.hero) return portrait ? [vw * .5, vh * .6] : [vw * .6, vh * .56];
+      if (useVid) return portrait ? [vw * .5, vh * .38] : [vw * .58, vh * .5];
       return portrait ? [vw * .5, vh * .34] : [vw * .64, vh * .52];
     };
     const camera = (a, b, e) => {
@@ -76,17 +84,28 @@ const CONFIG = Object.assign({
       const sx = pa[0] + (pb[0] - pa[0]) * e, sy = pa[1] + (pb[1] - pa[1]) * e;
       const W = IW * s0 * z, H = IH * s0 * z;
       let tx = sx - fx * W, ty = sy - fy * H;
-      // si la foto és més gran que la pantalla, que no se'n vegin les vores; si és més petita, va lliure (el fons és el mateix blau)
+      // si la imatge és més gran que la pantalla, que no se'n vegin les vores; si és més petita, va lliure (el fons és el mateix blau)
       if (W >= vw) tx = clamp(tx, vw - W, 0);
       if (H >= vh) ty = clamp(ty, vh - H, 0);
       return { tx, ty, z, px: tx + fx * W, py: ty + fy * H };
     };
+
+    // vídeo: només un salt cada vegada (si no, el navegador s'encalla)
+    let seeking = false, pendingT = null;
+    const seekTo = t => {
+      if (seeking) { pendingT = t; return; }
+      if (Math.abs(vid.currentTime - t) < 1 / 60) return;
+      seeking = true; vid.currentTime = t;
+    };
+
     const render = P => {
       const k = Math.min(N, Math.floor(P)), t = P - k;
       const moving = k < N && t > HOLD;
-      const e = moving ? ease((t - HOLD) / (1 - HOLD)) : 0;
+      const m = moving ? (t - HOLD) / (1 - HOLD) : 0;
+      const e = ease(m);
       const c = camera(k, Math.min(N, k + 1), e);
-      car.style.transform = `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.z})`;
+      media.style.transform = `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.z})`;
+      if (useVid) seekTo(times[k] + (times[Math.min(N, k + 1)] - times[k]) * easeV(m));
 
       const active = clamp(Math.floor(P + (1 - HOLD) / 2), 0, N);
       if (active !== lastActive) {
@@ -95,7 +114,7 @@ const CONFIG = Object.assign({
         rail.classList.toggle('is-on', active >= 1 && active <= N - 1);
         lastActive = active;
       }
-      const settled = !moving && !stops[k].hero;
+      const settled = !useVid && !moving && !stops[k].hero;
       hot.classList.toggle('is-on', settled);
       if (settled) hot.style.transform = `translate(${c.px}px,${c.py}px)`;
 
@@ -116,14 +135,32 @@ const CONFIG = Object.assign({
       cur = reduce ? target : cur + (target - cur) * .14;
       if (Math.abs(target - cur) < .0008) cur = target;
       render(cur);
-      if (visible && (cur !== target || running)) requestAnimationFrame(loop); else running = false;
+      if (visible && cur !== target) requestAnimationFrame(loop); else running = false;
     };
     const kick = () => { if (!running && visible) { running = true; requestAnimationFrame(loop); } };
     addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', () => { measure(); lastActive = -1; render(cur = readScroll()); });
+    addEventListener('resize', () => { if (useVid) stops = videoStops(); else stops = fotoStops(); measure(); lastActive = -1; render(cur = readScroll()); });
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(scene);
     measure(); render(cur = target = readScroll());
     if (car.complete) render(cur); else car.addEventListener('load', () => render(cur), { once: true });
+
+    // el vídeo es carrega després de la foto; quan té el primer fotograma, substitueix la foto
+    if (vid && vid.dataset.src) {
+      times = vid.dataset.times.split(',').map(Number);
+      const go = () => {
+        const mobil = vid.dataset.srcMobil && matchMedia('(max-width: 700px)').matches;
+        vid.src = mobil ? vid.dataset.srcMobil : vid.dataset.src;
+        vid.addEventListener('seeked', () => { seeking = false; if (pendingT !== null) { const t = pendingT; pendingT = null; seekTo(t); } });
+        vid.addEventListener('loadeddata', () => {
+          if (times.length !== N + 1) return;            // si no quadra amb els serveis, es queda la foto
+          useVid = true; media = vid; IW = vid.videoWidth; IH = vid.videoHeight; stops = videoStops();
+          scene.classList.add('is-video');
+          measure(); lastActive = -1; render(cur);
+        }, { once: true });
+        vid.load();
+      };
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    }
 
     // clic al carril: anar a aquell servei
     railBtns.forEach(b => b.addEventListener('click', () => {

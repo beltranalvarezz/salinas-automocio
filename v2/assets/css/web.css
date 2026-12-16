@@ -87,6 +87,9 @@ p{margin:0}
 .scene__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#0a2a86 0%,#041654 45%,#020a2c 100%)}
 .scene__stage{position:absolute;inset:0}
 .scene__car{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;user-select:none;-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 80%,transparent 100%)}
+.scene__vid{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 82%,transparent 100%)}
+.scene.is-video .scene__vid{opacity:1}
+.scene.is-video .scene__car{visibility:hidden}
 .scene__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,10,44,.72) 0%,rgba(2,10,44,.25) 38%,transparent 60%),linear-gradient(0deg,rgba(2,10,44,.55),transparent 30%);opacity:var(--shade,1);transition:opacity .4s}
 .hero{position:absolute;left:var(--pad);top:calc(var(--hdr) + 7vh);z-index:3;max-width:720px;color:#fff;will-change:opacity,transform}
 .hero__t{font-size:clamp(54px,8.2vw,132px);margin:22px 0 20px;text-shadow:0 8px 40px rgba(0,0,0,.25)}
