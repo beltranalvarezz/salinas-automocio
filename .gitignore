@@ -3,3 +3,6 @@ assets/car/gen/
 assets/car/serveis/*
 !assets/car/serveis/build.py
 v2/assets/video/_test/
+
+# Documents interns: aquesta carpeta es publica a internet
+*.pdf
