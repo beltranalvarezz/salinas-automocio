@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salinas Automoció — Taller mecànic a Igualada des de 1998</title>
+  <meta name="description" content="Salinas Automoció, taller mecànic a Igualada des de 1998. Mecànica general, manteniment, pre-ITV i cotxes clàssics. Especialistes en Jeep, Chrysler i Dodge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__year"><span class="loader__num">1998</span></div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__label">Arrencant motor…</div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Salinas Automoció, inici">
+      <span class="logo__mark">SLN</span>
+      <span class="logo__word">Salinas<b>Automoció</b></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#serveis" data-magnetic>Serveis</a>
+      <a href="#especialistes" data-magnetic>Especialistes</a>
+      <a href="#taller" data-magnetic>El taller</a>
+      <a href="#contacte" class="nav__cta" data-magnetic>Truca'ns</a>
+    </nav>
+  </header>
+
+  <!-- RPM GAUGE (scroll progress) -->
+  <div class="gauge" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <circle class="gauge__track" cx="60" cy="60" r="48"/>
+      <circle class="gauge__red" cx="60" cy="60" r="48"/>
+      <g class="gauge__ticks"></g>
+      <line class="gauge__needle" x1="60" y1="60" x2="60" y2="20"/>
+      <circle cx="60" cy="60" r="4" class="gauge__hub"/>
+    </svg>
+    <div class="gauge__read"><span class="gauge__gear">N</span><small>marxa</small></div>
+  </div>
+
+  <main id="top">
+
+    <!-- 1 · HERO -->
+    <section class="hero" data-gear="1">
+      <div class="hero__pin">
+        <div class="hero__media duo">
+          <img src="assets/original/img6.jpg" alt="SEAT 124 blanc amb la retolació SLN a l'elevador del taller">
+          <div class="hero__glow"></div>
+        </div>
+        <div class="hero__text">
+          <p class="eyebrow mono">Taller mecànic · Igualada · Des de 1998</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Mecànica</span></span>
+            <span class="line"><span><em>amb ànima</em></span></span>
+            <span class="line"><span>clàssica.</span></span>
+          </h1>
+        </div>
+        <div class="hero__sln" aria-hidden="true">SLN</div>
+        <div class="hero__scroll mono"><span></span>Fes scroll per arrencar</div>
+      </div>
+    </section>
+
+    <!-- 2 · MANIFEST -->
+    <section class="manifest" data-gear="2">
+      <p class="mono eyebrow">01 — Qui som</p>
+      <p class="manifest__text" data-words>
+        Salinas Automoció va obrir les seves portes l'any 1998 a Igualada. Un taller en constant evolució, equipat amb maquinària puntera, que garanteix un servei qualificat per a qualsevol marca de vehicle.
+      </p>
+      <div class="manifest__stats">
+        <div class="stat"><span class="stat__n" data-count="1998">0</span><span class="stat__l mono">Any d'obertura</span></div>
+        <div class="stat"><span class="stat__n" data-count-since="1998">0</span><span class="stat__l mono">Anys d'ofici</span></div>
+        <div class="stat"><span class="stat__n">∞</span><span class="stat__l mono">Qualsevol marca</span></div>
+      </div>
+      <figure class="manifest__photo reveal-img"><img src="assets/original/home_img.jpg" alt="Clàssic blanc a l'interior del taller Salinas Automoció"></figure>
+    </section>
+
+    <!-- 3 · EXPLODED ENGINE -->
+    <section class="engine" data-gear="3">
+      <div class="engine__pin">
+        <div class="engine__img duo"><img src="assets/original/img11.jpg" alt="Mans d'un mecànic treballant al motor"></div>
+        <div class="engine__copy">
+          <p class="mono eyebrow">02 — Precisió</p>
+          <h2 class="big">Desmuntem<br><em>cada peça.</em></h2>
+          <p class="lead">Recanvis amb una òptima relació qualitat-preu i garantia total per al client. Ho entenem tot, cargol a cargol.</p>
+        </div>
+        <ul class="engine__tags mono" aria-hidden="true">
+          <li style="--x:12%;--y:26%">Diagnosi</li>
+          <li style="--x:74%;--y:20%">Recanvis amb garantia</li>
+          <li style="--x:78%;--y:72%">Qualitat-preu</li>
+          <li style="--x:14%;--y:74%">Qualsevol marca</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · SERVICES (horizontal) -->
+    <section class="services" id="serveis" data-gear="4">
+      <div class="services__pin">
+        <div class="services__head">
+          <p class="mono eyebrow">03 — Serveis</p>
+          <h2 class="big">Tot tipus de<br><em>mecànica general.</em></h2>
+        </div>
+        <div class="services__track">
+          <article class="card">
+            <span class="card__n mono">01</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><path d="M16 8h16v6l-4 4v6h4l6 6v10H10V30l6-6h4v-6l-4-4z"/><path d="M24 30v6"/></svg>
+            <h3>Canvi d'oli<br>i filtres</h3>
+            <p>El manteniment bàsic que allarga la vida del motor.</p>
+          </article>
+          <article class="card">
+            <span class="card__n mono">02</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M24 8v6M24 34v6M8 24h6M34 24h6"/></svg>
+            <h3>Frens</h3>
+            <p>Revisió de discs, pastilles i líquid. Frenar bé no és negociable.</p>
+          </article>
+          <article class="card">
+            <span class="card__n mono">03</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><path d="M24 4v8M24 36v8"/><path d="M16 12h16l-4 4 4 4-4 4 4 4-4 4 4 4H16l4-4-4-4 4-4-4-4 4-4z"/></svg>
+            <h3>Amortidors</h3>
+            <p>Estabilitat i confort a cada revolt.</p>
+          </article>
+          <article class="card">
+            <span class="card__n mono">04</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="M24 20V6M20.5 26 9 33M27.5 26 39 33"/></svg>
+            <h3>Direcció</h3>
+            <p>Precisió al volant, alineació i comprovació de components.</p>
+          </article>
+          <article class="card">
+            <span class="card__n mono">05</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="9"/><path d="M24 6v9M24 33v9M6 24h9M33 24h9M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/></svg>
+            <h3>Pneumàtics</h3>
+            <p>Revisió, pressió i substitució amb garantia.</p>
+          </article>
+          <article class="card card--accent">
+            <span class="card__n mono">06</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="2"/><path d="M8 18h32M16 6v8M32 6v8M17 29l5 5 9-10"/></svg>
+            <h3>Passem la ITV<br>per tu</h3>
+            <p>Tenim hores reservades per passar la revisió de la ITV.</p>
+          </article>
+          <article class="card">
+            <span class="card__n mono">07</span>
+            <svg class="card__ico" viewBox="0 0 48 48"><path d="M6 30l4-10h28l4 10v8H6z"/><path d="M12 20l4-8h16l4 8"/><circle cx="14" cy="38" r="4"/><circle cx="34" cy="38" r="4"/></svg>
+            <h3>Cotxes<br>clàssics</h3>
+            <p>Manteniment i reparació de vehicles amb història.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · RESTORATION (fixed camera, parts slam in) -->
+    <section class="resto" id="restauracio" data-gear="5">
+      <div class="resto__pin">
+        <canvas class="resto__canvas" aria-label="Un SEAT clàssic es restaura peça a peça a mesura que fas scroll"></canvas>
+        <video class="resto__video" muted playsinline preload="auto" aria-label="El SEAT 1430 del taller es restaura peça a peça: cada peça nova arriba volant i s'enganxa"></video>
+        <div class="resto__scan" aria-hidden="true"><span class="mono">DIAGNOSI · OBD</span></div>
+        <div class="resto__head">
+          <p class="mono eyebrow">04 — Restauració</p>
+          <h2 class="big">D'oblidat<br><em>a impecable.</em></h2>
+        </div>
+        <div class="resto__state mono"><span class="resto__pct">0</span>% restaurat</div>
+        <ol class="resto__list mono">
+          <li data-at="0.12"><i></i>Diagnosi completa</li>
+          <li data-at="0.26"><i></i>Xapa i cops</li>
+          <li data-at="0.42"><i></i>Rodes i pneumàtics</li>
+          <li data-at="0.56"><i></i>Para-xocs i cromats</li>
+          <li data-at="0.70"><i></i>Pintura original</li>
+          <li data-at="0.82"><i></i>Llums i vidres</li>
+          <li data-at="0.94"><i></i>Retolació SLN</li>
+        </ol>
+        <p class="resto__hint mono">Fes scroll i arregla'l ↓</p>
+      </div>
+    </section>
+
+    <!-- 6 · SPECIALISTS -->
+    <section class="specialists" id="especialistes" data-gear="6">
+      <p class="mono eyebrow center">05 — Especialistes</p>
+      <div class="marquee" aria-label="Jeep, Chrysler, Dodge">
+        <div class="marquee__row" data-dir="1"><span>JEEP</span><i>✦</i><span class="o">CHRYSLER</span><i>✦</i><span>DODGE</span><i>✦</i><span>JEEP</span><i>✦</i><span class="o">CHRYSLER</span><i>✦</i><span>DODGE</span><i>✦</i></div>
+        <div class="marquee__row" data-dir="-1"><span class="o">DODGE</span><i>✦</i><span>JEEP</span><i>✦</i><span class="o">CHRYSLER</span><i>✦</i><span>DODGE</span><i>✦</i><span class="o">JEEP</span><i>✦</i><span>CHRYSLER</span><i>✦</i></div>
+      </div>
+
+      <div class="classics">
+        <figure class="classics__a reveal-img"><img src="assets/original/img7.jpg" alt="SEAT 124 blanc SLN a l'elevador, vista frontal"></figure>
+        <div class="classics__copy">
+          <h2 class="big">Els clàssics<br><em>també tenen</em><br>futur.</h2>
+          <p class="lead">Realitzem el manteniment i la reparació de cotxes clàssics. Respecte per l'original, tècnica d'avui.</p>
+        </div>
+        <figure class="classics__b reveal-img"><img src="assets/original/img8.jpg" alt="Clàssic blanc a l'interior del taller"></figure>
+      </div>
+    </section>
+
+    <!-- 7 · GALLERY (fotos del web original) -->
+    <section class="gallery" id="taller" data-gear="6">
+      <div class="gallery__head">
+        <p class="mono eyebrow">06 — El taller i els nostres clients</p>
+        <h2 class="big">Cotxes que han passat<br><em>per les nostres mans.</em></h2>
+        <p class="lead">De berlines familiars a clàssics de tota la vida. Equipat amb maquinària sofisticada i puntera, preparat per a qualsevol marca.</p>
+      </div>
+      <div class="gallery__grid">
+          <button class="tile" data-full="assets/original/img1.jpg"><img loading="lazy" src="assets/original/img1.jpg" alt="Foto del taller Salinas Automoció 01"><span class="mono">01</span></button>
+          <button class="tile" data-full="assets/original/img2.jpg"><img loading="lazy" src="assets/original/img2.jpg" alt="Foto del taller Salinas Automoció 02"><span class="mono">02</span></button>
+          <button class="tile" data-full="assets/original/img3.jpg"><img loading="lazy" src="assets/original/img3.jpg" alt="Foto del taller Salinas Automoció 03"><span class="mono">03</span></button>
+          <button class="tile" data-full="assets/original/img4.jpg"><img loading="lazy" src="assets/original/img4.jpg" alt="Foto del taller Salinas Automoció 04"><span class="mono">04</span></button>
+          <button class="tile" data-full="assets/original/img5.jpg"><img loading="lazy" src="assets/original/img5.jpg" alt="Foto del taller Salinas Automoció 05"><span class="mono">05</span></button>
+          <button class="tile" data-full="assets/original/img6.jpg"><img loading="lazy" src="assets/original/img6.jpg" alt="Foto del taller Salinas Automoció 06"><span class="mono">06</span></button>
+          <button class="tile" data-full="assets/original/img7.jpg"><img loading="lazy" src="assets/original/img7.jpg" alt="Foto del taller Salinas Automoció 07"><span class="mono">07</span></button>
+          <button class="tile" data-full="assets/original/img8.jpg"><img loading="lazy" src="assets/original/img8.jpg" alt="Foto del taller Salinas Automoció 08"><span class="mono">08</span></button>
+          <button class="tile" data-full="assets/original/img9.jpg"><img loading="lazy" src="assets/original/img9.jpg" alt="Foto del taller Salinas Automoció 09"><span class="mono">09</span></button>
+          <button class="tile" data-full="assets/original/img10.jpg"><img loading="lazy" src="assets/original/img10.jpg" alt="Foto del taller Salinas Automoció 10"><span class="mono">10</span></button>
+          <button class="tile" data-full="assets/original/img11.jpg"><img loading="lazy" src="assets/original/img11.jpg" alt="Foto del taller Salinas Automoció 11"><span class="mono">11</span></button>
+          <button class="tile" data-full="assets/original/img12.jpg"><img loading="lazy" src="assets/original/img12.jpg" alt="Foto del taller Salinas Automoció 12"><span class="mono">12</span></button>
+      </div>
+    </section>
+
+    <div class="lightbox" aria-hidden="true"><img alt=""><button class="lightbox__x mono" aria-label="Tancar">Tancar ✕</button></div>
+
+    <!-- 8 · TEAM -->
+    <section class="team" id="equip" data-gear="6">
+      <div class="team__intro">
+        <p class="mono eyebrow">07 — L'equip</p>
+        <blockquote class="quote" data-words>
+          “El nostre principal objectiu és la qualitat i el compromís en el treball.”
+        </blockquote>
+        <p class="lead">Ho fem possible gràcies a l'equip humà de què disposem. Gent d'ofici, que t'explica què li passa al teu cotxe.</p>
+      </div>
+      <!-- EDITAR: canvia nom, càrrec i foto (assets/equip/persona-N.jpg, format 4:5) de cada targeta -->
+      <div class="team__grid">
+        <article class="member"><div class="member__photo"><img src="assets/equip/persona-1.jpg" alt=""><span class="member__soon mono">Foto properament</span></div><span class="mono member__n">01</span><h3>Nom i cognom</h3><p class="mono">Direcció del taller</p></article>
+        <article class="member"><div class="member__photo"><img src="assets/equip/persona-2.jpg" alt=""><span class="member__soon mono">Foto properament</span></div><span class="mono member__n">02</span><h3>Nom i cognom</h3><p class="mono">Mecànica general</p></article>
+        <article class="member"><div class="member__photo"><img src="assets/equip/persona-3.jpg" alt=""><span class="member__soon mono">Foto properament</span></div><span class="mono member__n">03</span><h3>Nom i cognom</h3><p class="mono">Especialista en clàssics</p></article>
+        <article class="member"><div class="member__photo"><img src="assets/equip/persona-4.jpg" alt=""><span class="member__soon mono">Foto properament</span></div><span class="mono member__n">04</span><h3>Nom i cognom</h3><p class="mono">Recepció i pressupostos</p></article>
+      </div>
+    </section>
+
+    <!-- 9 · CONTACT -->
+    <section class="contact" id="contacte" data-gear="R">
+      <div class="contact__bg duo"><img src="assets/original/img1.jpg" alt="Façana del taller Salinas Automoció a Igualada"></div>
+      <div class="contact__inner">
+        <p class="mono eyebrow">08 — On som</p>
+        <h2 class="contact__title">Porta'l.<br><em>Ja ens n'encarreguem.</em></h2>
+        <a class="phone" href="tel:+34938039177" data-magnetic>
+          <span class="mono">Tel / Fax</span>
+          93 803 91 77
+        </a>
+        <div class="contact__cols">
+          <div class="contact__info">
+            <div>
+              <span class="mono label">Adreça</span>
+              <p>C/ Joan Martí Franquesa, 8<br>08700 Igualada (Barcelona)</p>
+            </div>
+            <div class="map">
+              <iframe title="Mapa: C/ Joan Martí Franquesa, 8, Igualada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=41.580487,1.612186&z=16&output=embed"></iframe>
+            </div>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+Mart%C3%AD+Franquesa+8+08700+Igualada" target="_blank" rel="noopener">Obrir a Google Maps ↗</a>
+          </div>
+          <!-- EDITAR: posa el correu del taller a data-to perquè el formulari funcioni -->
+          <form class="form" data-to="">
+            <span class="mono label">Contacti amb nosaltres</span>
+            <label><span class="mono">Nom</span><input name="name" required autocomplete="name"></label>
+            <label><span class="mono">Correu</span><input name="email" type="email" required autocomplete="email"></label>
+            <label><span class="mono">Petició</span><textarea name="comment" rows="4" required></textarea></label>
+            <button type="submit" data-magnetic>Enviar <span>→</span></button>
+            <p class="form__msg mono" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">SALINAS<br><span>AUTOMOCIÓ</span></div>
+    <div class="footer__row mono">
+      <img class="footer__logo" src="assets/original/site_logo.jpg" alt="Logotip Salinas Automoció">
+      <span>© <span id="yr"></span> Salinas Automoció</span>
+      <span>Igualada · Anoia</span>
+      <a href="#top">Tornar a dalt ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+  <script type="module" src="car360.js"></script>
+</body>
+</html>
